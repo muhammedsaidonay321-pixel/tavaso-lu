@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tavlasoğlu Klima Çözümleri</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons (Phone, WhatsApp, AC) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* Inter font for a modern look */
+        :root {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for a nicer look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a0aec0; /* Gray-400 */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f7fafc; /* Gray-50 */
+        }
+        /* Modal Backdrop/Container transitions */
+        .modal-container {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        /* Modal Content transitions */
+        .modal-content {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'tavlasoglu-blue': '#1c7ed6', /* Primary Blue */
+                        'whatsapp-green': '#25D366', /* WhatsApp Green */
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center p-4 antialiased">
+
+    <!-- Header: Tavlasoğlu -->
+    <header class="w-full max-w-xl text-center mb-6 pt-4">
+        <h1 class="text-4xl font-extrabold text-tavlasoglu-blue tracking-tight">Tavlasoğlu</h1>
+    </header>
+
+    <!-- Ana İçerik Kartı (Mobile-Friendly) -->
+    <main class="w-full max-w-xl bg-white rounded-xl shadow-2xl p-6 md:p-8 space-y-8">
+
+        <!-- İletişim Bölümü -->
+        <section class="text-center border-b pb-6 border-gray-200">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Hemen İletişime Geçin</h2>
+            <p class="text-sm text-gray-600 mb-6">Aşağıdaki butonlara tıklayarak WhatsApp üzerinden yazışabilir veya direkt arayabilirsiniz.</p>
+
+            <div class="flex flex-col sm:flex-row gap-4">
+
+                <!-- WhatsApp Butonu -->
+                <a href="https://wa.me/905462205003?text=Merhaba,%20ürünleriniz%20hakkında%20bilgi%20almak%20istiyorum." 
+                   target="_blank" 
+                   class="flex-1 flex items-center justify-center p-3 rounded-xl bg-whatsapp-green hover:bg-green-600 text-white font-bold transition duration-300 transform hover:scale-[1.02] shadow-lg shadow-green-300/50">
+                    <i class="fab fa-whatsapp text-2xl mr-2"></i>
+                    <span>WhatsApp (0546 220 50 03)</span>
+                </a>
+
+                <!-- Telefon Butonu -->
+                <a href="tel:05462205003" 
+                   class="flex-1 flex items-center justify-center p-3 rounded-xl bg-tavlasoglu-blue hover:bg-blue-700 text-white font-bold transition duration-300 transform hover:scale-[1.02] shadow-lg shadow-blue-300/50">
+                    <i class="fas fa-phone-alt text-2xl mr-2"></i>
+                    <span>Ara (0546 220 50 03)</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Klima Modelleri Bölümü (Genişletilebilir) -->
+        <section>
+            <button id="toggleProducts" 
+                    class="w-full flex items-center justify-between p-4 bg-gray-50 hover:bg-gray-100 rounded-xl transition duration-300 border border-gray-200">
+                <div class="flex items-center">
+                    <i class="fas fa-warehouse text-2xl text-tavlasoglu-blue mr-3"></i>
+                    <span class="text-base sm:text-lg font-semibold text-gray-800 text-left">
+                        3D Mitsubishi, Haier, ve Olefini Klima Modelleri
+                    </span>
+                </div>
+                <!-- Ok İkonu -->
+                <i id="arrowIcon" class="fas fa-chevron-down text-tavlasoglu-blue transition-transform duration-300"></i>
+            </button>
+
+            <!-- Ürün Detayları (Gizli Başlangıç) -->
+            <div id="productDetails" class="mt-4 space-y-4 transition-all duration-300 ease-in-out max-h-0 overflow-hidden">
+
+                <p class="text-sm text-gray-600 text-center italic border-b pb-2">
+                    Detaylı bilgi için kartlara tıklayınız.
+                </p>
+
+                <!-- Model Kartları Konteyneri -->
+                <div class="grid grid-cols-1 gap-4">
+
+                    <!-- Mitsubishi Heavy Klima -->
+                    <div class="product-card bg-white p-4 rounded-xl shadow-md border border-l-4 border-red-500 cursor-pointer transition duration-200 hover:shadow-lg hover:bg-red-50" 
+                         data-model="mitsubishi">
+                        <div class="flex items-center">
+                            <i class="fas fa-sun text-4xl text-red-500 mr-4 flex-shrink-0"></i>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-lg text-gray-900">Mitsubishi Heavy Endüstriyel Çözümler</h4>
+                                <p class="text-sm text-gray-600 mt-1">Yüksek verimli VRF ve ticari klimalar.</p>
+                            </div>
+                        </div>
+                        <img src="https://placehold.co/400x150/f94144/ffffff?text=3D+VRF+DIS+UNITESI" alt="Mitsubishi Klima Modeli" class="mt-3 w-full rounded-lg">
+                    </div>
+
+                    <!-- Haier Ticari Klima -->
+                    <div class="product-card bg-white p-4 rounded-xl shadow-md border border-l-4 border-tavlasoglu-blue cursor-pointer transition duration-200 hover:shadow-lg hover:bg-blue-50"
+                         data-model="haier">
+                        <div class="flex items-center">
+                            <i class="fas fa-snowflake text-4xl text-tavlasoglu-blue mr-4 flex-shrink-0"></i>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-lg text-gray-900">Haier Ev Tipi ve Ticari Klimalar</h4>
+                                <p class="text-sm text-gray-600 mt-1">Akıllı teknolojiler ve sessiz çalışma.</p>
+                            </div>
+                        </div>
+                        <img src="https://placehold.co/400x150/277da1/ffffff?text=3D+DUVAR+TIPI+SPLIT+AC" alt="Haier Klima Modeli" class="mt-3 w-full rounded-lg">
+                    </div>
+
+                    <!-- Olefini Hava Perdesi -->
+                    <div class="product-card bg-white p-4 rounded-xl shadow-md border border-l-4 border-yellow-500 cursor-pointer transition duration-200 hover:shadow-lg hover:bg-yellow-50"
+                         data-model="olefini">
+                        <div class="flex items-center">
+                            <i class="fas fa-wind text-4xl text-yellow-600 mr-4 flex-shrink-0"></i>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-lg text-gray-900">Olefini Hava Perdeleri Çeşitleri</h4>
+                                <p class="text-sm text-gray-600 mt-1">Farklı kapı genişliklerine uygun sistemler.</p>
+                            </div>
+                        </div>
+                        <img src="https://placehold.co/400x150/f8961e/ffffff?text=3D+HAVA+PERDESI+MODELI" alt="Olefini Hava Perdesi Modeli" class="mt-3 w-full rounded-lg">
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer: Fetullah Onay -->
+    <footer class="w-full max-w-xl text-center mt-8 pb-4">
+        <p class="text-xs text-gray-400">
+            © 2024 - Fetullah Onay
+        </p>
+    </footer>
+
+
+    <!-- Detay Modal (Ekranı Kaplayan Popup) -->
+    <div id="detailModal" class="modal-container fixed inset-0 bg-black bg-opacity-75 hidden flex items-center justify-center z-50 p-4 opacity-0">
+        <div class="modal-content bg-white w-full max-w-2xl max-h-full overflow-y-auto rounded-xl shadow-2xl transform scale-95">
+
+            <!-- Modal İçeriği -->
+            <div class="relative p-6 md:p-8">
+                <!-- Kapatma Butonu -->
+                <button id="closeModal" class="absolute top-4 right-4 text-gray-500 hover:text-gray-900 text-3xl font-light leading-none">
+                    &times;
+                </button>
+
+                <h3 id="modalTitle" class="text-3xl font-extrabold text-tavlasoglu-blue mb-4 border-b pb-2">Model Adı</h3>
+
+                <!-- Resim Alanı -->
+                <div class="mb-6">
+                    <img id="modalImage" src="" alt="Model Görseli" class="w-full rounded-lg shadow-lg">
+                </div>
+
+                <!-- Detaylı Bilgi Alanı -->
+                <div id="modalContent" class="text-gray-700 leading-relaxed space-y-4">
+                    <!-- Detaylı içerik JS ile buraya gelecek -->
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <script>
+        const productData = {
+            'mitsubishi': {
+                title: 'Mitsubishi Heavy Endüstriyel Çözümler',
+                imageSrc: 'https://placehold.co/600x250/f94144/ffffff?text=3D+MITSUBISHI+VRF+SISTEM',
+                content: `
+                    <p class="font-bold text-lg text-gray-800">Yüksek Kapasite ve Enerji Verimliliği</p>
+                    <p>Mitsubishi Heavy Industries, özellikle büyük ticari ve endüstriyel alanlar için yüksek kapasiteli, enerji verimli VRF (Variable Refrigerant Flow) ve multi-split sistemlerde dünya lideridir. Ürün gamı, en zorlu iklim koşullarında bile mükemmel performans sunar ve uzun ömürlülük üzerine kurulmuştur.</p>
+                    <ul class="list-disc list-inside text-sm mt-3 ml-4 space-y-1">
+                        <li>Enerji Sınıfı: A++ / A+++</li>
+                        <li>Teknolojiler: Inverter, V-PAM Kontrolü</li>
+                        <li>Kullanım Alanları: Oteller, ofis binaları, fabrikalar, hastaneler.</li>
+                    </ul>
+                `
+            },
+            'haier': {
+                title: 'Haier Ev Tipi ve Ticari Klimalar',
+                imageSrc: 'https://placehold.co/600x250/277da1/ffffff?text=3D+HAIER+AKILLI+KLIMA',
+                content: `
+                    <p class="font-bold text-lg text-gray-800">Akıllı Ev ve Konfor Odaklı Tasarım</p>
+                    <p>Haier, akıllı ev teknolojileri ve yenilikçi tasarımlarıyla öne çıkar. Ev tipi klimalarında Wi-Fi bağlantısı, kendi kendini temizleme (Self-Clean) özelliği ve ultra sessiz çalışma modları standarttır. Ticari çözümlerinde ise esnek kurulum seçenekleri sunarak her türlü mekana uyum sağlar.</p>
+                    <ul class="list-disc list-inside text-sm mt-3 ml-4 space-y-1">
+                        <li>Özellikler: Self-Clean, UV-C Sterilizasyon, Wi-Fi Kontrol</li>
+                        <li>Sessizlik: 15 dB'ye kadar düşük ses seviyesi</li>
+                        <li>Tasarım: Modern, iç mekan dekorasyonuna uyumlu çizgiler.</li>
+                    </ul>
+                `
+            },
+            'olefini': {
+                title: 'Olefini Hava Perdeleri Çeşitleri',
+                imageSrc: 'https://placehold.co/600x250/f8961e/ffffff?text=3D+OLEFINI+HAVA+PERDESI',
+                content: `
+                    <p class="font-bold text-lg text-gray-800">Mükemmel Yalıtım ve Enerji Tasarrufu</p>
+                    <p>Olefini, özellikle mağaza, depo ve endüstriyel tesis girişlerinde enerji kaybını önlemek amacıyla kullanılan hava perdeleri konusunda uzmandır. Güçlü hava akımı ile iç ve dış ortam arasındaki hava bariyerini oluşturur, böylece ısıtma ve soğutma maliyetlerini önemli ölçüde azaltır.</p>
+                    <ul class="list-disc list-inside text-sm mt-3 ml-4 space-y-1">
+                        <li>Model Çeşitleri: Elektrikli, Sulu (Eşanjörlü), Ortam Hava Perdesi</li>
+                        <li>Yüksek Verim: Kapıdan giren havanın %80'e kadar yalıtımını sağlar.</li>
+                        <li>Uygulama: 10 metreye kadar kapı yüksekliklerinde performans.</li>
+                    </ul>
+                `
+            }
+        };
+
+        const modal = document.getElementById('detailModal');
+        const modalContentWrapper = modal.querySelector('.modal-content');
+
+        /**
+         * Detay Modalını açar ve içeriğini doldurur.
+         * @param {string} modelKey - Ürün verisindeki anahtar ('mitsubishi', 'haier', 'olefini').
+         */
+        function showDetails(modelKey) {
+            const data = productData[modelKey];
+            if (!data) return;
+
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalImage').src = data.imageSrc;
+            document.getElementById('modalContent').innerHTML = data.content;
+
+            // Modalı görünür yap
+            modal.classList.remove('hidden');
+            // Animasyonu başlatmak için bir sonraki frame'de opacity/scale değiştir
+            setTimeout(() => {
+                modal.classList.add('opacity-100');
+                modalContentWrapper.classList.remove('scale-95');
+            }, 10);
+
+            // Scroll'u kapat (mobil odaklı)
+            document.body.style.overflow = 'hidden';
+        }
+
+        /**
+         * Detay Modalını kapatır.
+         */
+        function hideDetails() {
+            modal.classList.remove('opacity-100');
+            modalContentWrapper.classList.add('scale-95');
+
+            // Animasyon bitince gizle
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = ''; // Scroll'u aç
+            }, 300);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Ürün Bölümünü Açma/Kapatma İşlevi
+            document.getElementById('toggleProducts').addEventListener('click', function() {
+                const details = document.getElementById('productDetails');
+                const arrow = document.getElementById('arrowIcon');
+
+                // Max-height kullanarak yumuşak açma/kapama (CSS Transition)
+                const isHidden = details.offsetHeight === 0;
+
+                if (isHidden) {
+                    details.style.maxHeight = details.scrollHeight + "px";
+                    details.style.marginTop = '1rem';
+                    details.style.overflow = 'visible';
+                    arrow.classList.add('rotate-180');
+                } else {
+                    details.style.maxHeight = '0';
+                    details.style.marginTop = '0';
+                    details.style.overflow = 'hidden';
+                    arrow.classList.remove('rotate-180');
+                }
+            });
+
+            // Başlangıçta açılıp/kapanma animasyonu için height 0 yap
+            document.getElementById('productDetails').style.maxHeight = '0';
+            document.getElementById('productDetails').style.overflow = 'hidden';
+
+
+            // 2. Modal Açma İşlevi
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    const model = card.getAttribute('data-model');
+                    showDetails(model);
+                });
+            });
+
+            // 3. Modal Kapatma İşlevi (X butonu ve dış tıklama)
+            document.getElementById('closeModal').addEventListener('click', hideDetails);
+
+            modal.addEventListener('click', (e) => {
+                if (e.target.id === 'detailModal') {
+                    hideDetails();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
